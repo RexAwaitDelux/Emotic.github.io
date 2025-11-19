@@ -1,239 +1,291 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<title>EmoTIC – Registro Emocional</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoTIC – Registro Emocional</title>
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #7b9bcc;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #7b9bcc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    /* === BANNER === */
-    .header {
-        width: 100%;
-        background: #7b9bcc;
-        padding: 10px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-    }
+        /* === BANNER === */
+        .header {
+            width: 100%;
+            background: #7b9bcc;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
 
-    .banner {
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+        .banner {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    .banner .logo {
-        height: 150px;
-        width: 190px;
-        object-fit: cover;
-        border-radius: 7%;
-        background: rgb(216, 207, 198);
-        padding: 2px;
-        box-shadow: 0 0 8px #0003;
-        margin-bottom: 8px;
-    }
+        .banner .logo {
+            height: 150px;
+            width: 150px;
+            object-fit: cover;
+            border-radius: 10%;
+            background: rgb(216, 207, 198);
+            padding: 2px;
+            box-shadow: 0 0 8px #0003;
+            margin-bottom: 5px;
+        }
 
-    .btn-admin {
-        position: absolute;
-        right: 20px;
-        top: 20px;
-        background: white;
-        color: #4a79ff;
-        padding: 10px 18px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: 0.2s;
-    }
+        .btn-admin {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: white;
+            color: #4a79ff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
 
-    .btn-admin:hover {
-        background: #dfe6ff;
-    }
+        .btn-admin:hover {
+            background: #dfe6ff;
+        }
 
-    /* === CONTENEDOR PRINCIPAL === */
-    .container {
-        max-width: 650px;
-        background: white;
-        padding: 20px;
-        margin-top: 20px;
-        border-radius: 12px;
-        box-shadow: 0 0 10px #0001;
-        text-align: center;
-    }
+        /* === CONTENEDOR PRINCIPAL === */
+        .container {
+            width: 95%;
+            max-width: 650px;
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #0001;
+            text-align: center;
+        }
 
-    /* === EMOJIS === */
-    .emociones {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 12px;
-        margin-bottom: 25px;
-    }
+        /* === EMOJIS === */
+        .emociones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
 
-    .emocion {
-        padding: 15px;
-        font-size: 22px;
-        cursor: pointer;
-        border-radius: 10px;
-        text-align: center;
-        border: 2px solid transparent;
-        transition: 0.3s;
-    }
+        .emocion {
+            padding: 15px;
+            font-size: 26px;
+            cursor: pointer;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
 
-    .emocion:hover {
-        transform: scale(1.1);
-        border-color: #4a79ff;
-    }
+        .emocion:hover {
+            transform: scale(1.1);
+            border-color: #4a79ff;
+        }
 
-    #mensaje {
-        padding: 15px;
-        background: #eef3ff;
-        border-left: 4px solid #4a79ff;
-        margin-top: 10px;
-        display: none;
-        text-align: left;
-    }
+        #mensaje {
+            padding: 15px;
+            background: #eef3ff;
+            border-left: 4px solid #4a79ff;
+            margin-top: 10px;
+            display: none;
+            text-align: left;
+        }
 
-    /* === LENGUAJE CORPORAL === */
-    #lenguajeCorporalBox {
-        margin-top: 25px;
-        background: #f5f5f5;
-        padding: 20px;
-        border-radius: 10px;
-        text-align: center;
-    }
+        /* === INFO EMOCIONAL === */
+        #lenguajeCorporalBox {
+            margin-top: 25px;
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
 
-    #emojiGrande {
-        font-size: 70px;
-    }
+        #emojiGrande {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
 
-    .info-box {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-    }
-</style>
+        .info-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        #infoCorporal,
+        #infoCalma {
+            font-size: 16px;
+        }
+
+        /* === RESPONSIVE === */
+
+        /* Celulares pequeños */
+        @media (max-width: 480px) {
+            .banner .logo {
+                height: 120px;
+                width: 120px;
+            }
+
+            .btn-admin {
+                right: 10px;
+                top: 10px;
+                padding: 8px 14px;
+                font-size: 14px;
+            }
+
+            .emociones {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .emocion {
+                font-size: 22px;
+                padding: 12px;
+            }
+
+            #emojiGrande {
+                font-size: 55px;
+            }
+        }
+
+        /* Celulares grandes y tabletas verticales */
+        @media (max-width: 768px) {
+            .emociones {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .banner .logo {
+                height: 140px;
+                width: 140px;
+            }
+
+            .btn-admin {
+                padding: 9px 15px;
+            }
+        }
+
+        /* Pantallas grandes */
+        @media (min-width: 1024px) {
+            #emojiGrande {
+                font-size: 80px;
+            }
+        }
+    </style>
 
 </head>
+
 <body>
 
-<!-- === BANNER === -->
-<div class="header">
-    <header class="banner">
-        <img src="logo.png" alt="Logo EmoTIC" class="logo">
-       </header>
+    <!-- === BANNER === -->
+    <div class="header">
+        <header class="banner">
+            <img src="logo.png" alt="Logo EmoTIC" class="logo">
+        </header>
 
-    <a href="login.html" class="btn-admin">Admin</a>
-</div>
-
-<!-- === CONTENIDO PRINCIPAL === -->
-<div class="container">
-
-    <h2>¿Cómo te sientes hoy?</h2>
-
-    <div class="emociones">
-        <div class="emocion" style="background:#ffdd57" onclick="registrar('Alegría')">😊</div>
-        <div class="emocion" style="background:#a3c4f3" onclick="registrar('Tristeza')">😢</div>
-        <div class="emocion" style="background:#ff6b6b" onclick="registrar('Enojo')">😡</div>
-        <div class="emocion" style="background:#b084f8" onclick="registrar('Miedo')">😨</div>
-        <div class="emocion" style="background:#91eac2" onclick="registrar('Calma')">😌</div>
-        <div class="emocion" style="background:#ffd6ff" onclick="registrar('Sorpresa')">😮</div>
-        <div class="emocion" style="background:#d3d3d3" onclick="registrar('Indiferencia')">😐</div>
+        <a href="login.html" class="btn-admin">Admin</a>
     </div>
 
-    <div id="mensaje"></div>
+    <!-- === CONTENIDO PRINCIPAL === -->
+    <div class="container">
 
-    <!-- === LENGUAJE CORPORAL === -->
-    <div id="lenguajeCorporalBox">
+        <h2>¿Cómo te sientes hoy?</h2>
 
-        <div class="info-box">
+        <div class="emociones">
+            <div class="emocion" style="background:#ffdd57" onclick="registrar('Alegría')">😊</div>
+            <div class="emocion" style="background:#a3c4f3" onclick="registrar('Tristeza')">😢</div>
+            <div class="emocion" style="background:#ff6b6b" onclick="registrar('Enojo')">😡</div>
+            <div class="emocion" style="background:#b084f8" onclick="registrar('Miedo')">😨</div>
+            <div class="emocion" style="background:#91eac2" onclick="registrar('Calma')">😌</div>
+            <div class="emocion" style="background:#ffd6ff" onclick="registrar('Sorpresa')">😮</div>
+            <div class="emocion" style="background:#d3d3d3" onclick="registrar('Indiferencia')">😐</div>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <!-- === LENGUAJE CORPORAL === -->
+        <div id="lenguajeCorporalBox">
+
             <div id="emojiGrande">🙂</div>
-            <div>
-                <p id="infoCorporal">Selecciona una emoción para ver detalles.</p>
-                <p id="infoCalma" style="font-weight:bold; color:#4a79ff;"></p>
+
+            <div class="info-box">
+                <div>
+                    <p id="infoCorporal">Selecciona una emoción para ver detalles.</p>
+                    <p id="infoCalma" style="font-weight:bold; color:#4a79ff;"></p>
+                </div>
             </div>
         </div>
+
     </div>
 
-</div>
-
-<script>
-    let datos = {
-        "Alegría": 0,
-        "Tristeza": 0,
-        "Enojo": 0,
-        "Miedo": 0,
-        "Calma": 0,
-        "Sorpresa": 0,
-        "Indiferencia": 0
-    };
-
-    const mensajes = {
-        "Alegría": "¡Qué bueno que te sientas bien! Comparte esa energía con los demás.",
-        "Tristeza": "Gracias por expresarlo. Recuerda: no tienes que estar bien siempre.",
-        "Enojo": "Respirar profundo puede ayudar. Tu emoción es válida.",
-        "Miedo": "No estás solo. Hablar con alguien de confianza puede ser útil.",
-        "Calma": "Sigue cuidando tu bienestar. La calma también se comparte.",
-        "Sorpresa": "La vida está llena de cambios inesperados. ¡Ánimo!",
-        "Indiferencia": "A veces sentirse ‘neutral’ también es parte del día."
-    };
-
-    const lenguajeCorporal = {
-        "Alegría": "<b>Alegría</b>",
-        "Tristeza": "<b>Tristeza</b>",
-        "Enojo": "<b>Enojo</b>",
-        "Miedo": "<b>Miedo</b>",
-        "Calma": "<b>Calma</b>",
-        "Sorpresa": "<b>Sorpresa</b>",
-        "Indiferencia": "<b>Indiferencia</b>"
-    };
+    <script>
+        const mensajes = {
+            "Alegría": "¡Qué bueno que te sientas bien! Comparte esa energía.",
+            "Tristeza": "A veces no estar bien también está bien.",
+            "Enojo": "Respira profundo, tu emoción es válida.",
+            "Miedo": "Hablar con alguien puede ayudarte.",
+            "Calma": "Disfruta este momento.",
+            "Sorpresa": "Tómate un momento antes de reaccionar.",
+            "Indiferencia": "Activa tus sentidos con algo que disfrutes."
+        };
+        const lenguajeCorporal = {
+            "Alegría": "<b>Alegría</b>",
+            "Tristeza": "<b>Tristeza</b>",
+            "Enojo": "<b>Enojo</b>",
+            "Miedo": "<b>Miedo</b>",
+            "Calma": "<b>Calma</b>",
+            "Sorpresa": "<b>Sorpresa</b>",
+            "Indiferencia": "<b>Indiferencia</b>"
+        };
 
 
-    const calmaTips = {
-        "Alegría": "Canaliza la energía haciendo algo creativo o compartiendo con otros.",
-        "Tristeza": "Respira profundo, toma agua y habla con alguien de confianza.",
-        "Enojo": "Inhala 4 segundos, exhala 6. Camina 2 minutos.",
-        "Miedo": "Respira lento y reconoce qué estás sintiendo.",
-        "Calma": "Mantén tu ritmo, estira tu cuerpo, disfruta este momento.",
-        "Sorpresa": "Respira y piensa un momento antes de reaccionar.",
-        "Indiferencia": "Activa tus sentidos: escucha música o mueve el cuerpo."
-    };
 
-    const emojis = {
-        "Alegría": "😊",
-        "Tristeza": "😢",
-        "Enojo": "😡",
-        "Miedo": "😨",
-        "Calma": "😌",
-        "Sorpresa": "😮",
-        "Indiferencia": "😐"
-    };
+        const calmaTips = {
+            "Alegría": "Haz algo creativo o comparte con alguien.",
+            "Tristeza": "Respira profundo o habla con alguien.",
+            "Enojo": "Inhala 4 segundos, exhala 6.",
+            "Miedo": "Respira lento, reconoce tu emoción.",
+            "Calma": "Estira tu cuerpo suavemente.",
+            "Sorpresa": "Respira y piensa antes de actuar.",
+            "Indiferencia": "Escucha música o mueve tu cuerpo."
+        };
 
-    function registrar(emocion) {
+        const emojis = {
+            "Alegría": "😊",
+            "Tristeza": "😢",
+            "Enojo": "😡",
+            "Miedo": "😨",
+            "Calma": "😌",
+            "Sorpresa": "😮",
+            "Indiferencia": "😐"
+        };
 
-        datos[emocion]++;
+        function registrar(emocion) {
+            document.getElementById("mensaje").style.display = "block";
+            document.getElementById("mensaje").innerHTML =
+                `<b>${emocion}</b>: ${mensajes[emocion]}`;
 
-        document.getElementById("mensaje").style.display = "block";
-        document.getElementById("mensaje").innerHTML =
-            `<b>${emocion}</b>: ${mensajes[emocion]}`;
-
-        document.getElementById("emojiGrande").innerHTML = emojis[emocion];
-        document.getElementById("infoCorporal").innerHTML = lenguajeCorporal[emocion];
-        document.getElementById("infoCalma").innerHTML = calmaTips[emocion];
-    }
-</script>
+            document.getElementById("emojiGrande").innerHTML = emojis[emocion];
+            document.getElementById("infoCorporal").innerHTML = lenguajeCorporal[emocion];
+            document.getElementById("infoCalma").innerHTML = calmaTips[emocion];
+        }
+    </script>
 
 </body>
-</html>
 
+</html>
