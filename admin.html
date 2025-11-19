@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+<title>Panel Admin – EmoTIC</title>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+        .header {
+    width: 100%;
+    background: #4a79ff;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+ h1 {
+        background: #4a79ff;
+        color: white;
+        padding: 15px 30px;
+        width: 100%;
+        text-align: center;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 650px;
+        background: white;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px #0001;
+    }
+.btn-admin {
+    background: white;
+    color: #4a79ff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-admin:hover {
+    background: #dfe6ff;
+}
+
+body {
+    font-family: Arial;
+    background: #f2f4f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+}
+.container {
+    background: white;
+    padding: 20px;
+    width: 700px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #0002;
+}
+</style>
+</head>
+
+<body>
+<div class="header">
+    <h1>EmoTIC – Registro Emocional [ Admin ]</h1>
+    <a href="index.html" class="btn-admin">salir</a>
+</div>
+<div class="container">
+    <h2>📊 Registro Emocional – Panel Admin</h2>
+
+    <canvas id="grafica" width="600" height="300"></canvas>
+</div>
+
+<script>
+// Verificar si es admin
+if (localStorage.getItem("adminAuth") !== "true") {
+    alert("Acceso no autorizado");
+    window.location.href = "login.html";
+}
+
+// Obtener datos almacenados
+let datos = JSON.parse(localStorage.getItem("emociones")) || {};
+
+const ctx = document.getElementById('grafica').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: Object.keys(datos),
+        datasets: [{
+            label: 'Cantidad de emociones registradas',
+            data: Object.values(datos),
+            backgroundColor: [
+                '#ffdd57', '#a3c4f3', '#ff6b6b',
+                '#b084f8', '#91eac2', '#ffd6ff', '#d3d3d3'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: { beginAtZero: true }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
